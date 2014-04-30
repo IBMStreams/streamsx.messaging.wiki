@@ -11,6 +11,8 @@ This will invoke the Ant Build.  build.xml will in turn invoke Maven to download
 
 ## Getting Started with Streams Studio
 
+Note:  Make sure Ant and Maven are installed in your remote host.
+
 To import this toolkit project into Streams Studio:
 
 1. Install "Egit" into Streams Studio  (https://www.eclipse.org/egit/)
@@ -22,6 +24,8 @@ To import this toolkit project into Streams Studio:
 1. Build the com.ibm.streamsx.messaging toolkit project in Studio - The build should be successful at this point.
 
 ## Getting Started with Streams Studio on Windows
+
+Note:  Make sure Ant and Maven are installed in your remote host.
 
 You can set up remote development on Windows.
 
