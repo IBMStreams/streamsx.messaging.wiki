@@ -54,8 +54,8 @@
 ### Connection Document
 1. All supported data types from connection document schema (covered by automated tests)
 1. All supported message class from connection document schema (covered by automated tests)
-1. ? delivery mode: persistent vs non_persistent
-1. ? connection document providing user name and password
+1. delivery mode: persistent vs non_persistent
+1. connection document providing user name and password - only applicable for Websphere MQ 8.0
 1. Error conditions on connection documents:
   * connection specification
     * no connection spec
