@@ -28,10 +28,12 @@
     * access specification providing an invalid connection
     * access specification providing no attribute on native schema
     * access specification providing invalid attribute type
+
 ### Connection and Reconnection Policy
   * reconnectionPolicy, reconnectionBound, period
   * initial connection made, but connection dropped
   * initial connection cannot be made, but is later available
+
 ### Parameters
   * required parameter not specified
   * invalid connection specified
