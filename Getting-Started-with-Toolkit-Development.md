@@ -18,7 +18,7 @@ To import this toolkit project into Streams Studio:
 1. Install "Egit" into Streams Studio  (https://www.eclipse.org/egit/)
 1. In the Git Repositories View, click on the "Clone a Git Repitory" button
 1. After the repository is cloned, follow the dialog to import existing project into your workspace.
-1. You will not have the dependencies needed for Studio to build the project correctly.  Go to the command line and to the root of the toolkit project.
+1. You will not have the dependencies needed for Studio to build the project correctly.  Go to the command line and to the root of the toolkit project (for example, streamsx.messaging/com.ibm.streamsx.messaging).
 1. Type "ant maven-deps" - to kick off a build at the command line for the first time.  This will get all the dependencies downloaded.
 1. Refresh your project in Streams Studio to get all the jar files included in your workspace
 1. Build the com.ibm.streamsx.messaging toolkit project in Studio - The build should be successful at this point.
