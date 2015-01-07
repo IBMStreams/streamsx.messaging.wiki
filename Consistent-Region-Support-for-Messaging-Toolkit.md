@@ -1,0 +1,1 @@
+This documents describes the design of consistent region for each of the operators in the Messaging Toolkit.
