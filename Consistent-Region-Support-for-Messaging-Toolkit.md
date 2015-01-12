@@ -13,4 +13,35 @@ This documents describes the design of consistent region for each of the operato
 
 # MQTT
 
-Content will follow shortly
+MQTTSink Operator
+
+Limitations:
+
+1. MQTTSink operator can not be placed at start of a consistent region.
+2. MQTTSink operator does not support tuple replay for control port. The operator will issue warning messages to user about control port behavior.
+
+
+On Drain: The operator will flush all tuples remaining in its internal buffer to the remote messaging server.
+
+On Checkpoint: The operator saves states of qos, serverUri, topics attributes.
+
+On Reset: The operator restores the attribute states saved in the provided checkpoint, i.e previously saved checkpoint.
+
+On ResetToInit: the operator restores value of qos, serverUri and topics to its initial state.
+
+
+With this approach, the MQTTSink operator may expect the following behavior when it participates in a consistent region.
+
+* Messages with qos=1 and 2 will be delivered to messaging server at least once. Duplicate tuples is expected. (Does this mean we are droping support of qos=0, also allowing duplicate tuples will break qos=2 protocol.)
+* MQTTSink operator does not support control port tuple restore, user may want to reply control port after a reset.
+
+
+
+MQTTSource Operator:
+
+1. This operator can NOT participate in a consistent region.
+2. User should use ReplayableStart operator after MQTTSource operator to achieve tuple replay.
+3. Since this operator has internal buffer, a new attribute will be introduced allowing user to control size of internal buffer. In case of having replayableStart operator after it, setting size of internal buffer to 1 will help avoiding losing tuples in case of reset.
+
+
+               
