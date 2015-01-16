@@ -33,6 +33,9 @@ On ResetToInit: the operator restores value of qos, serverUri and topics to its 
 With this approach, the MQTTSink operator may expect the following behavior when it participates in a consistent region.
 
 * Messages with qos=1 and 2 will be delivered to messaging server at least once. Duplicate tuples is expected. (Does this mean we are droping support of qos=0, also allowing duplicate tuples will break qos=2 protocol.)
+
+Samantha:  No, it does not mean we are dropping support for qos=0.  It means that user must set qos=1, 2 to guaranteed message delivery of at least once from Streams.
+
 * MQTTSink operator does not support control port tuple restore, user may want to reply control port after a reset.
 
 
