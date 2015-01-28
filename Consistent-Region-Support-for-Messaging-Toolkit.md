@@ -10,6 +10,9 @@ This documents describes the design of consistent region for each of the operato
 
 # JMS 
 
+* JMSSource cannot participate in a consistent region.  Customers are expected to use ReplayableStart from the standard toolkit to prevent loss of tuples.
+
+* JMSSink is stateless and can participate in a consistent region.
 
 # MQTT
 
@@ -36,7 +39,7 @@ With this approach, the MQTTSink operator may expect the following behavior when
 
 Samantha:  No, it does not mean we are dropping support for qos=0.  It means that user must set qos=1, 2 to guaranteed message delivery of at least once from Streams.
 
-* MQTTSink operator does not support control port tuple restore, user may want to reply control port after a reset.
+* MQTTSink operator does not support control port tuple restore, user may want to replay control signals after a reset.
 
 
 
@@ -45,6 +48,13 @@ MQTTSource Operator:
 1. This operator can NOT participate in a consistent region.
 2. User should use ReplayableStart operator after MQTTSource operator to achieve tuple replay.
 3. Since this operator has internal buffer, a new attribute will be introduced allowing user to control size of internal buffer. In case of having replayableStart operator after it, setting size of internal buffer to 1 will help avoiding losing tuples in case of reset.
+
+# XMS
+
+
+* XMSSource cannot participate in a consistent region.  Customers are expected to use ReplayableSource from the standard toolkit to prevent loss of tuples.
+
+* XMSSink is stateless and can participate in a consistent region.
 
 
                
