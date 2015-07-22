@@ -6,7 +6,17 @@ This documents describes the design of consistent region for each of the operato
 
 [Samantha:] Is the operator doing anything special on drain, checkpoint, reset and resetToInitialState?  What can the user expect from message delivery perspective ?
 
-* KafkaConsumer will not be allowed in a consistent region. It is technically possible to use a low level Kafka API and support some sort of replaying of data for consistent regions, however Kafka documentation mentions that replay support will be added in the recommended high-level API sometime in the near future. Consistent region support can then be re-evaluated at that point
+* KafkaConsumer is being developed to be allowed in a consistent region. We will use a low level Kafka API and support replaying of data for consistent regions. This is only being developed to support single-partition/single-topic operators. Multi-partition topics will be consumed using multiple operators, or more simply with user defined parallelism (UDP). 
+
+On Drain: No action necessary
+
+On Checkpoint: The operator saves the offset within the message log that we are currently reading from.
+
+On Reset: Use saved offset to begin reading from that location in the message log.
+
+On ResetToInit: the operator restores value of initial offset from a file that is written when the operator is first initialized. If that file is no longer available, start reading data from the most recent offset.
+
+
 
 # JMS 
 
