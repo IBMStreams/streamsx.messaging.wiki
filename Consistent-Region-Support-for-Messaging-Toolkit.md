@@ -20,7 +20,33 @@ On ResetToInit: the operator restores value of initial offset from a file that i
 
 # JMS 
 
-* JMSSource cannot participate in a consistent region.  Customers are expected to use ReplayableStart from the standard toolkit to prevent loss of tuples.
+* JMSSource is being developed to participate in a consistent region. We will use JMS's CLIENT_ACKNOWLEDGE mode to support replay of messages in consistent regions. This operator support both operator driven and periodic consistent region configuration. When operator driven mode is selected, then the parameter "triggerCount" is required so that it will initiate a drain right after the number of messages specified by "triggerCount" has been processed.
+
+There can be 2 main scenarios that messages on a queue will be consumed.
+
+1. Single message consumer.
+This is actually a relatively simple case to support as messages will always come to this only consumer, the action taken on drain/checkpoint/reset described in the following section will make sure consistent region contract is being met.
+
+2. Multiple message consumers
+Due to the nature of messaging system, when multiple consumers are reading message from a same queue, if any one of the consistent region requires a reset on its JMSSource operator, after reset, the previously receive message may not come back to the same JMSSource instance. Therefore, we will need to require deterministic routing for this case, so after an instance of JMSSource recovers from reset, we will be sure the same set of previous messages received before the reset will come back again.
+
+To achieve deterministic routing of messages, we introduced messageSelector parameter, which is actually the JMS messageSelector. This parameter will make sure only messages with properties matching the message selector expression are delivered. 
+
+The JMSSource operator will not be able to figure out if deterministic routing of messages is fully met, it will rely on the streams application designer to make sure deterministic routing is/will be in place before putting JMSSource in a consistent region.
+
+
+The JMSSource operator utilizes the JMS client acknowledge mode to support consistent region, i.e at "checkpoint", it will remove the previously received message of the queue and at "reset", it simply asks messaging server to resend those message previously received after last successful checkpoint. As we know that even if a operator in a consistent region can successfully exit from its checkpoint method, but any downstream operator may still fail at checkpoint, that causes the whole checkpoint to fail. This scenario will make JMSSource not being able to replay tuples, therefore, JMSSource is actually doing delayed checkpoint when process is resumed, more details is explained in the following section.
+
+Actions performed by Statehandler methods.
+
+On Drain: No actions needed.
+
+On Checkpoint: There is a flag (doCheckpoint) that we will set it to true in here to indicate a checkpoint has been made. This flag will be checked when the operator is resumed to process messages again. This way we know that we can safely acknowledge a message as the entire checkpoint is a success.
+
+On Reset: Reset the flag (doCheckpoint) to false, so when process is resumed we will not acknowledge message. Recover the JMS session object so that we are getting messages replayed. There is also a message deduplication effort to detect/ignore duplicate messages. A case where this extra step is needed is when a checkpoint has been made, then operator resumes again, the first thing it will do is actually checking the docheckpoint flag (in this case, it is set to true), but before it acknowledges the message, something goes wrong, and a reset is required. After reset, the operator will receive same set of messages, which are supposed to have been removed from message queue because of the last successful checkpoint. this is where the deduplication can be helpful to filter out any duplicated messages.
+
+On ResetToInital: Reset the flag (doCheckpoint) to false, so when process is resumed we will not acknowledge message. Recover the JMS session object so that we are getting messages replayed.
+
 
 * JMSSink is stateless and can participate in a consistent region.
 
