@@ -24,10 +24,10 @@ On ResetToInit: the operator restores value of initial offset from a file that i
 
 There can be 2 main scenarios that messages on a queue will be consumed.
 
-1. Single message consumer.
+1. Single message consumer: 
 This is actually a relatively simple case to support as messages will always come to this only consumer, the action taken on drain/checkpoint/reset described in the following section will make sure consistent region contract is being met.
 
-2. Multiple message consumers
+2. Multiple message consumers: 
 Due to the nature of messaging system, when multiple consumers are reading message from a same queue, if any one of the consistent region requires a reset on its JMSSource operator, after reset, the previously receive message may not come back to the same JMSSource instance. Therefore, we will need to require deterministic routing for this case, so after an instance of JMSSource recovers from reset, we will be sure the same set of previous messages received before the reset will come back again.
 
 To achieve deterministic routing of messages, we introduced messageSelector parameter, which is actually the JMS messageSelector. This parameter will make sure only messages with properties matching the message selector expression are delivered. 
