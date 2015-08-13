@@ -4,8 +4,6 @@ This documents describes the design of consistent region for each of the operato
 
 * KafkaProducer will not be allowed at the beginning of a consistent region
 
-[Samantha:] Is the operator doing anything special on drain, checkpoint, reset and resetToInitialState?  What can the user expect from message delivery perspective ?
-
 * KafkaConsumer is being developed to be allowed in a consistent region. We will use the low level Simple Consumer Kafka API and support replaying of data for consistent regions. This is only being developed to support single-partition/single-topic operators. Multi-partition topics will be consumed using multiple operators, or more simply with user defined parallelism (UDP). 
 
 On Drain: No action necessary
