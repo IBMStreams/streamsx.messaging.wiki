@@ -4,3 +4,7 @@ https://github.com/IBMStreams/administration/wiki/Toolkit-Branching-Guidelines-t
 Current Branches:
 * Master - targeted for Streams 4.0.0 next available FP
 * streams_3.2.1 - targeted for Streams 3.2.1.x 
+
+Feature Branches:
+* RabbitMQ - feature development for rabbitmq
+* Kafka0.9 - feature development to support Kafka 0.9 server
