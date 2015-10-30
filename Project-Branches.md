@@ -8,3 +8,4 @@ Current Branches:
 Feature Branches:
 * RabbitMQ - feature development for rabbitmq
 * Kafka0.9 - feature development to support Kafka 0.9 server
+* Franken - Our Frankenstein branch to merge multiple feature branches into one for early releases.  This is spend off from the master branch
