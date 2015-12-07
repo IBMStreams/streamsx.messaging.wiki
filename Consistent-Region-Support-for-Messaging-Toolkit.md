@@ -4,7 +4,7 @@ This documents describes the design of consistent region for each of the operato
 
 * KafkaProducer will not be allowed at the beginning of a consistent region
 
-* KafkaConsumer is being developed to be allowed in a consistent region. We will use the low level Simple Consumer Kafka API and support replaying of data for consistent regions. This is only being developed to support single-partition/single-topic operators. Multi-partition topics will be consumed using multiple operators, or more simply with user defined parallelism (UDP). 
+* KafkaConsumer has been developed to achieve exactly-once processing in consistent regions for a specified partition. We use the low level Simple Consumer Kafka API and support replaying of data for consistent regions. This support extends to single-partition/single-topic operators. Multi-partition topics can be consumed using multiple operators, or more simply through user defined parallelism (UDP). 
 
 On Drain: No action necessary
 
@@ -12,7 +12,7 @@ On Checkpoint: The operator saves the offset within the message log that we are 
 
 On Reset: Use saved offset to begin reading from that location in the message log.
 
-On ResetToInit: the operator restores value of initial offset from a file that is written when the operator is first initialized. If that file is no longer available, start reading data from the most recent offset.
+On ResetToInit: There is currently no reliable way to reset to initial state. At this time, if the consumer is forced to reset to the initial state, it will begin reading the latest messages. 
 
 
 
