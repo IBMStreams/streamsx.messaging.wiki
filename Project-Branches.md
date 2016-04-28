@@ -16,7 +16,7 @@ Current Active Branches:
     * Note: We have to bump the version number of this toolkit from 2.0 to 4.0 due to breaking changes in the Kafka operator.
 
 Maintenance Branches
-* 3.0.x_m
+* 3.0.x_m - targeted for future maintenance releases of IBM Streams 4.1.x.x
     * Toolkit Version:  Version 3.0.x
     * Minimum Streams Version IBM Streams 4.1.x.
 * 2.0.x_m - targeted for future maintenance releases of IBM Streams 4.0.x.x
