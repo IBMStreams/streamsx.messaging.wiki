@@ -10,15 +10,20 @@ Current Active Branches:
 * Master - targeted for next IBM Streams major release
     * Toolkit Version: Version 5.0.x
     * Minimum Streams Version:  Streams 4.1.0 and up
+    * Kafka 0.9, Governance, CC
 * 4.0.x  - feature branch to support Kafka 0.9 server/RabbitMQ/Message Hub 
     * Toolkit Version:  Version 4.0.x
     * Minimum Streams Version:  Streams 4.0.0 and up
-    * Note: We have to bump the version number of this toolkit from 2.0 to 4.0 due to breaking changes in the Kafka operator.
+    * Note: We have to bump the version number of this toolkit from 2.0 to 4.0 due to breaking changes in the 
+Kafka operator.
+    * Kafka 0.9, No Governance, CC
 
 Maintenance Branches
 * 3.0.x_m - targeted for future maintenance releases of IBM Streams 4.1.x.x
     * Toolkit Version:  Version 3.0.x
     * Minimum Streams Version IBM Streams 4.1.x.
+    * Kafka 0.8, Governance and CC 
 * 2.0.x_m - targeted for future maintenance releases of IBM Streams 4.0.x.x
     * Toolkit Version:  Version 2.0.x
     * Minimum Streams Version:  IBM Streams 4.0.x
+    * Kakfa 0.8, No Governance, No CC
