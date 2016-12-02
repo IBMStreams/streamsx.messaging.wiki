@@ -1,4 +1,4 @@
-# KafkaProducer error handling 
+# KafkaProducer error handling **PROPOSAL**
 ## KafkaProducer tuple processing
 For each input tuple one message is sent to Kafka for each configured topic using a standard consumer client api.
 During the `process` method the message is handed to the Kafka client, which is an asynchronous operation returning a `Future`. Tuple processing then continues with the operator returning from the process method.
@@ -19,8 +19,12 @@ https://kafka.apache.org/0101/javadoc/index.html?org/apache/kafka/clients/produc
 These will be handled as:
 * `InterruptException` - Rethrow error (or don't catch it) - operator is being shutdown.
 * `SerializationException` - Rethrow error (or don't catch it) - Internal/application/data(?) error. Possible data error, for example an `rstring` with invalid UTF-8? Need to investigate.
-* `TimeoutException`  - 
-* `KafkaException` - 
+* `TimeoutException`  - TBD
+* `KafkaException` - TBD
+
+TODO
+* Can there be a `ConnectException`, which is a sub-class of `KafkaException`, if so we might want to do the logic that tries the reconnect?
+* When in an autonomous region and a tuple is sent to multiple topics, if we retry in the process method, do we need to keep track of which topics were successfully processed?
 
 Note throwing an exception from the process method will result in that tuple being lost:
 * consistent region - region will fail and tuples will be replayed from source. When a single tuple is sent to multiple topics, a message might have been sent to one or more of the topics before the failure.
