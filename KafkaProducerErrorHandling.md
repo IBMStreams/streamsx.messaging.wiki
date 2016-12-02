@@ -20,4 +20,8 @@ These will be handled as:
 * `InterruptException` - Rethrow error (or don't catch it) - operator is being shutdown.
 * `SerializationException` - Rethrow error (or don't catch it) - Internal/application/data(?) error. Possible data error, for example an `rstring` with invalid UTF-8? Need to investigate.
 * `TimeoutException`  - 
- `KafkaException` - 
+* `KafkaException` - 
+
+Note throwing an exception from the process method will result in that tuple being lost:
+* consistent region - region will fail and tuples will be replayed from source. When a single tuple is sent to multiple topics, a message might have been sent to one or more of the topics before the failure.
+* autonomous region - PE will fail and restart, no message has been sent for a single topic, when a single tuple is sent to multiple topics, a message might have been sent to one or more of the topics before the failure.
