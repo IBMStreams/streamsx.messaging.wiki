@@ -23,7 +23,8 @@ These will be handled as:
 * `KafkaException` - TBD
 
 TODO
-* Can there be a `ConnectException`, which is a sub-class of `KafkaException`, if so we might want to do the logic that tries the reconnect?
+* Can there be a `ConnectException`, which is a sub-class of `KafkaException`, if so we might want to do the logic that tries the reconnect? --There is no connection exception. The KafkaClient doesn't tell you if you are connected or not, the only way to find out (that I have found) is to use the producer.metrics() method and examine the connection attribute. The KafkaClient handles connection/reconnection. If we lose connection to the broker, Kafka will reconnect when the broker is available again. 
+
 * When in an autonomous region and a tuple is sent to multiple topics, if we retry in the process method, do we need to keep track of which topics were successfully processed?
 
 Note throwing an exception from the process method will result in that tuple being lost:
